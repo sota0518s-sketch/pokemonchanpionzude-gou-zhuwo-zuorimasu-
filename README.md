@@ -1,13 +1,16 @@
-# ポケモンチャンピオンズ メガグソクムシャ軸構築（レギュレーションM-D）
+# ポケモンチャンピオンズ 構築まとめ（レギュレーションM-D）
 
-『Pokémon Champions』シングルバトル・**レギュレーションM-D**（2026年12月2日〜2027年3月3日／メガシンカ限定・SP制）向けに、**メガグソクムシャ**を主軸として環境調査およびダメージ計算により最適化した構築と計算ツールをまとめています。
+『Pokémon Champions』シングルバトル・**レギュレーションM-D**（2026年12月2日〜2027年3月3日／メガシンカ限定・SP制）向けに、環境調査およびダメージ計算により最適化した構築と計算ツールをまとめています。
 
-## 構築記事（2タイプ収録）
+## 収録構築記事
 
-1. **【メイン】剣舞＋きゅうけつ型（壁展開×グラスサイクル両立）**  
+1. **【レジエレキ軸】眼鏡レジエレキ「地面誘殺×電気一貫」カバマンダエレキ**  
+   → **[team/regieleki_specs_reg_md.md](team/regieleki_specs_reg_md.md)**
+   - `ひかえめ B10 C32 D12 S12` の耐久調整眼鏡レジエレキ（`10まんボルト / ボルトチェンジ / はかいこうせん / かみなり`）を軸に、メガボーマンダ・HBゴツメカバルドン・チョッキアシレーヌ・もらいびヒードラン・きずなへんげタスキゲッコウガで地面枠を徹底誘殺し、テラスタル無し環境で電気一貫を決める構築（両壁＋大爆発型の別案も併記）。
+2. **【メガグソクムシャ軸①】剣舞＋きゅうけつ型（壁展開×グラスサイクル両立）**  
    → **[team/mega_golisopod_sd_leech_reg_md.md](team/mega_golisopod_sd_leech_reg_md.md)**
    - `しんちょう H21 A13 D32` の回復効率特化メガグソクムシャ（`つるぎのまい / きゅうけつ / ドリルライナー / ふいうち`）を軸に、オーロンゲ（両壁＋すてゼリフ）・チョッキゴリランダー（GF＋対ヘイラッシャ）・もらいびヒードラン・タスキガブリアス・スカーフラティオスで固めた要塞積み展開構築。
-2. **【別案】であいがしら対面サイクル型（スタン）**  
+3. **【メガグソクムシャ軸②】であいがしら対面サイクル型（スタン）**  
    → **[team/mega_golisopod_reg_md.md](team/mega_golisopod_reg_md.md)**
    - `いじっぱり H32 A32 B2` の先制縛りメガグソクムシャ（`であいがしら / アイアンヘッド / インファイト / ふいうち`）を軸にしたサイクル×対面両立スタン。
 
@@ -25,10 +28,12 @@
 ## 計算・検証スクリプト（`tools/`）
 
 - **[tools/champions_calc.py](tools/champions_calc.py)** — ポケモンチャンピオンズ専用ステータス計算（SP上限32/合計66・個体値V固定）＆第9世代準拠4096分率ダメージ計算エンジン
+- **[tools/verify_regieleki_team.py](tools/verify_regieleki_team.py)** — 眼鏡レジエレキ軸6体のSP整合性・全18タイプ補完・ダメージ計算一括検証
 - **[tools/verify_sd_leech_team.py](tools/verify_sd_leech_team.py)** — 剣舞＋きゅうけつ軸6体のSP整合性・ダメージ＆回復量一括検証
 - **[tools/optimize_sd_leech.py](tools/optimize_sd_leech.py)** / **[tools/tune_sd_team.py](tools/tune_sd_team.py)** — 剣舞きゅうけつ型の技比較・壁/GF下耐久＆回復効率チューニング
 - **[tools/verify_final_team.py](tools/verify_final_team.py)** — 別案（であいがしらサイクル軸）の一括検証
 
 ```bash
+python3 tools/verify_regieleki_team.py
 python3 tools/verify_sd_leech_team.py
 ```
